@@ -4,116 +4,116 @@
 # 账号四条与旧短链在 Apple-Domestic.list，先于本表引用。
 
 # ---- 精确主机：iCloud 探测／诊断、RCS、Private Relay、手工邮件 ----
-DOMAIN,probe.icloud.com,DIRECT
-DOMAIN,pong.icloud.com,DIRECT
-DOMAIN,metrics.icloud.com,DIRECT
-DOMAIN,apple-native-relay.apple.com,DIRECT
-DOMAIN,mask.icloud.com,DIRECT
-DOMAIN,mask-h2.icloud.com,DIRECT
-DOMAIN,mask-api.icloud.com,DIRECT
-DOMAIN,imap.mail.me.com,DIRECT
-DOMAIN,smtp.mail.me.com,DIRECT
+DOMAIN,probe.icloud.com
+DOMAIN,pong.icloud.com
+DOMAIN,metrics.icloud.com
+DOMAIN,apple-native-relay.apple.com
+DOMAIN,mask.icloud.com
+DOMAIN,mask-h2.icloud.com
+DOMAIN,mask-api.icloud.com
+DOMAIN,imap.mail.me.com
+DOMAIN,smtp.mail.me.com
 
 # ---- 精确主机：App Store 安装、验证、附件、系统保护 ----
-DOMAIN,ppq.apple.com,DIRECT
-DOMAIN,api.apple-cloudkit.com,DIRECT
-DOMAIN,audiocontentdownload.apple.com,DIRECT
-DOMAIN,devimages-cdn.apple.com,DIRECT
-DOMAIN,download.developer.apple.com,DIRECT
-DOMAIN,playground-assets-cdn.apple.com,DIRECT
-DOMAIN,playground-cdn.apple.com,DIRECT
-DOMAIN,sylvan.apple.com,DIRECT
-DOMAIN,gateway.icloud.com,DIRECT
-DOMAIN,token.safebrowsing.apple,DIRECT
+DOMAIN,ppq.apple.com
+DOMAIN,api.apple-cloudkit.com
+DOMAIN,audiocontentdownload.apple.com
+DOMAIN,devimages-cdn.apple.com
+DOMAIN,download.developer.apple.com
+DOMAIN,playground-assets-cdn.apple.com
+DOMAIN,playground-cdn.apple.com
+DOMAIN,sylvan.apple.com
+DOMAIN,gateway.icloud.com
+DOMAIN,token.safebrowsing.apple
 
 # ---- 精确主机：系统更新与运营商设置 ----
-DOMAIN,appldnld.apple.com,DIRECT
-DOMAIN,appldnld.apple.com.edgesuite.net,DIRECT
-DOMAIN,configuration.apple.com,DIRECT
-DOMAIN,gdmf.apple.com,DIRECT
-DOMAIN,gg.apple.com,DIRECT
-DOMAIN,gs.apple.com,DIRECT
-DOMAIN,ig.apple.com,DIRECT
-DOMAIN,mesu.apple.com,DIRECT
-DOMAIN,oscdn.apple.com,DIRECT
-DOMAIN,osrecovery.apple.com,DIRECT
-DOMAIN,skl.apple.com,DIRECT
-DOMAIN,swcdn.apple.com,DIRECT
-DOMAIN,swdist.apple.com,DIRECT
-DOMAIN,swdownload.apple.com,DIRECT
-DOMAIN,swscan.apple.com,DIRECT
-DOMAIN,updates-http.cdn-apple.com,DIRECT
-DOMAIN,updates.cdn-apple.com,DIRECT
-DOMAIN,xp.apple.com,DIRECT
-DOMAIN,gdmf-ados.apple.com,DIRECT
-DOMAIN,gsra.apple.com,DIRECT
-DOMAIN,wkms-public.apple.com,DIRECT
-DOMAIN,fcs-keys-pub-prod.cdn-apple.com,DIRECT
-DOMAIN,itunes.com,DIRECT
+DOMAIN,appldnld.apple.com
+DOMAIN,appldnld.apple.com.edgesuite.net
+DOMAIN,configuration.apple.com
+DOMAIN,gdmf.apple.com
+DOMAIN,gg.apple.com
+DOMAIN,gs.apple.com
+DOMAIN,ig.apple.com
+DOMAIN,mesu.apple.com
+DOMAIN,oscdn.apple.com
+DOMAIN,osrecovery.apple.com
+DOMAIN,skl.apple.com
+DOMAIN,swcdn.apple.com
+DOMAIN,swdist.apple.com
+DOMAIN,swdownload.apple.com
+DOMAIN,swscan.apple.com
+DOMAIN,updates-http.cdn-apple.com
+DOMAIN,updates.cdn-apple.com
+DOMAIN,xp.apple.com
+DOMAIN,gdmf-ados.apple.com
+DOMAIN,gsra.apple.com
+DOMAIN,wkms-public.apple.com
+DOMAIN,fcs-keys-pub-prod.cdn-apple.com
+DOMAIN,itunes.com
 
 # ---- 精确主机：激活与系统基础 ----
-DOMAIN,albert.apple.com,DIRECT
-DOMAIN,captive.apple.com,DIRECT
-DOMAIN,humb.apple.com,DIRECT
-DOMAIN,static.ips.apple.com,DIRECT
-DOMAIN,sq-device.apple.com,DIRECT
-DOMAIN,tbsc.apple.com,DIRECT
-DOMAIN,time-ios.apple.com,DIRECT
-DOMAIN,time.apple.com,DIRECT
-DOMAIN,time-macos.apple.com,DIRECT
-DOMAIN,app-site-association.cdn-apple.com,DIRECT
-DOMAIN,app-site-association.networking.apple,DIRECT
-DOMAIN,doh.dns.apple.com,DIRECT
+DOMAIN,albert.apple.com
+DOMAIN,captive.apple.com
+DOMAIN,humb.apple.com
+DOMAIN,static.ips.apple.com
+DOMAIN,sq-device.apple.com
+DOMAIN,tbsc.apple.com
+DOMAIN,time-ios.apple.com
+DOMAIN,time.apple.com
+DOMAIN,time-macos.apple.com
+DOMAIN,app-site-association.cdn-apple.com
+DOMAIN,app-site-association.networking.apple
+DOMAIN,doh.dns.apple.com
 
 # ---- 精确主机：Apple 信任链（含 Apple 指定的第三方）----
-DOMAIN,certs.apple.com,DIRECT
-DOMAIN,crl.apple.com,DIRECT
-DOMAIN,ocsp.apple.com,DIRECT
-DOMAIN,ocsp2.apple.com,DIRECT
-DOMAIN,valid.apple.com,DIRECT
-DOMAIN,crl3.digicert.com,DIRECT
-DOMAIN,crl4.digicert.com,DIRECT
-DOMAIN,ocsp.digicert.com,DIRECT
-DOMAIN,ocsp.digicert.cn,DIRECT
+DOMAIN,certs.apple.com
+DOMAIN,crl.apple.com
+DOMAIN,ocsp.apple.com
+DOMAIN,ocsp2.apple.com
+DOMAIN,valid.apple.com
+DOMAIN,crl3.digicert.com
+DOMAIN,crl4.digicert.com
+DOMAIN,ocsp.digicert.com
+DOMAIN,ocsp.digicert.cn
 
 # ---- 精确主机：地图（仅已证实的 Web MapKit 与快照）----
-DOMAIN,cdn.apple-mapkit.com,DIRECT
-DOMAIN,snapshot.apple-mapkit.com,DIRECT
+DOMAIN,cdn.apple-mapkit.com
+DOMAIN,snapshot.apple-mapkit.com
 
 # ---- 精确主机：Siri、搜索、Apple Intelligence ----
-DOMAIN,guzzoni.apple.com,DIRECT
-DOMAIN,apple-relay.apple.com,DIRECT
-DOMAIN,apple-relay.cloudflare.com,DIRECT
-DOMAIN,apple-relay.fastly-edge.com,DIRECT
-DOMAIN,cp4.cloudflare.com,DIRECT
-DOMAIN,apple-relay.mask.apple-dns.net,DIRECT
-DOMAIN,gspe1-ssl.ls.apple.com,DIRECT
+DOMAIN,guzzoni.apple.com
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN,apple-relay.mask.apple-dns.net
+DOMAIN,gspe1-ssl.ls.apple.com
 
 # ---- 精确主机：TestFlight 与发布门户 ----
-DOMAIN,testflight.apple.com,DIRECT
-DOMAIN,appstoreconnect.apple.com,DIRECT
-DOMAIN,itunesconnect.apple.com,DIRECT
+DOMAIN,testflight.apple.com
+DOMAIN,appstoreconnect.apple.com
+DOMAIN,itunesconnect.apple.com
 
 # ---- 精确主机：Music（大陆本机直连；其他地区设备推送时改沿 Media）----
-DOMAIN,music.apple.com,DIRECT
-DOMAIN,api.music.apple.com,DIRECT
+DOMAIN,music.apple.com
+DOMAIN,api.music.apple.com
 
 # ---- 已证实服务后缀 ----
-DOMAIN-SUFFIX,push.apple.com,DIRECT
-DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT
-DOMAIN-SUFFIX,apple-livephotoskit.com,DIRECT
-DOMAIN-SUFFIX,cdn-apple.com,DIRECT
-DOMAIN-SUFFIX,icloud.com,DIRECT
-DOMAIN-SUFFIX,icloud-content.com,DIRECT
-DOMAIN-SUFFIX,apple-dns.net,DIRECT
-DOMAIN-SUFFIX,gc.apple.com,DIRECT
-DOMAIN-SUFFIX,icloud.apple.com,DIRECT
-DOMAIN-SUFFIX,iwork.apple.com,DIRECT
-DOMAIN-SUFFIX,apzones.com,DIRECT
-DOMAIN-SUFFIX,icloud.com.cn,DIRECT
-DOMAIN-SUFFIX,itunes.apple.com,DIRECT
-DOMAIN-SUFFIX,apps.apple.com,DIRECT
-DOMAIN-SUFFIX,mzstatic.com,DIRECT
-DOMAIN-SUFFIX,appattest.apple.com,DIRECT
-DOMAIN-SUFFIX,apps-marketplace.apple.com,DIRECT
-DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN-SUFFIX,apple-cloudkit.com
+DOMAIN-SUFFIX,apple-livephotoskit.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,apple-dns.net
+DOMAIN-SUFFIX,gc.apple.com
+DOMAIN-SUFFIX,icloud.apple.com
+DOMAIN-SUFFIX,iwork.apple.com
+DOMAIN-SUFFIX,apzones.com
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,itunes.apple.com
+DOMAIN-SUFFIX,apps.apple.com
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,appattest.apple.com
+DOMAIN-SUFFIX,apps-marketplace.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
