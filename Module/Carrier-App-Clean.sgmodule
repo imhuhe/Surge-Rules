@@ -1,0 +1,39 @@
+#!name = 运营商 App 净化（移动 / 联通）
+#!desc = 移动、联通 App：去开屏、弹窗、埋点
+#!category = 广告拦截
+
+[General]
+force-http-engine-hosts = %APPEND% m.client.10010.com
+
+[Map Local]
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit data-type=text data="" status-code=200 header="Content-Type:application/json"
+
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DA\/liveSuspension\/getPageCode data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DH\/toast\/august\/getPages data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/toast\/getToastRule data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/detainment\/august\/getPages data-type=text data="" status-code=200 header="Content-Type:application/json"
+
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newMarketService\/getNewMarket data-type=text data="" status-code=200 header="Content-Type:application/json"
+
+^https?:\/\/wap\.cq\.10086\.cn\/mapp\/activities\/ data-type=text data="" status-code=200 header="Content-Type:text/html"
+
+^https?:\/\/h\.app\.coc\.10086\.cn\/ngpsie\/psieappaiddsdkserver\/ data-type=text data="{\"code\":\"000000\",\"msg\":\"操作成功\",\"info\":null,\"data\":null}" status-code=200 header="Content-Type:application/json"
+
+^https?:\/\/jiguang\.coc\.10086\.cn\/v3\/projects\/[^\/]+\/collect data-type=text data="{\"result\":\"0\",\"msg\":\"ok\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/apm\.app\.coc\.10086\.cn\/ data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/client\.app\.coc\.10086\.cn\/cache_server\/api\/cache\/encrypt\/reportV2 data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/h\.app\.coc\.10086\.cn\/ngpsie\/psieipuudp\/gather\/newSendLogForAES data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/h\.app\.coc\.10086\.cn\/ngpsie\/psieappaidcsdkserver\/dataReported\/ data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mtm\.online-cmcc\.cn\/cmos\/profile data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/wap\.cq\.10086\.cn\/collector\/terminal\.api data-type=text data="" status-code=200 header="Content-Type:application/json"
+^https?:\/\/service\.cq\.10086\.cn\/nwebtrends\/ data-type=base64 data="R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" status-code=200 header="Content-Type:image/gif"
+
+^https?:\/\/(?:upc|cfgc)\.zztfly\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/da\.mmarket\.com\/udata_v5\/ data-type=text data="" status-code=200 header="Content-Type:application/json"
+
+^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/accountListData\.htm data-type=text data="{\"imgIndex\":\"0\",\"adv\":{\"startup_adv\":{\"advCntList\":[],\"buttonList\":[]}},\"respCode\":\"0000\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(?:activity|customer)\/(?:get_client_adv|get_startadv) data-type=text data="{\"respCode\":\"0000\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(?:getHomePageAd|getWelcomeAd) data-type=text data="{\"respCode\":\"0000\"}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% client.app.coc.10086.cn, h.app.coc.10086.cn, apm.app.coc.10086.cn, jiguang.coc.10086.cn, wap.cq.10086.cn, service.cq.10086.cn, mtm.online-cmcc.cn, upc.zztfly.com, cfgc.zztfly.com, da.mmarket.com, m.client.10010.com

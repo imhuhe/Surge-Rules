@@ -1,0 +1,6 @@
+#!name=oix-helper-direct
+#!desc=oixCloud helper 自身流量一律直连，防止进它自己转发的节点成环。只用于装了 helper 的 Mac。
+#!system=mac
+[Rule]
+PROCESS-NAME,oixcloud-external-proxy-program,DIRECT
+PROCESS-NAME,oixcloud-helper,DIRECT
