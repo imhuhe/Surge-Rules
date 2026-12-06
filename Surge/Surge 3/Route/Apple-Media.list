@@ -1,4 +1,0 @@
-# Apple Media 路由（033 苹果核验 / 035 MBA 实施）
-# Music 两个精确主机在 Apple-Direct.list 按大陆本机直连；本表只承接 TV Web。
-# News：apple.news 大陆默认不安装，退出独立 News 专表。
-DOMAIN,tv.apple.com
