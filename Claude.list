@@ -10,6 +10,11 @@ DOMAIN-SUFFIX,hcaptcha.com
 DOMAIN,claude.new
 DOMAIN,claude.design
 DOMAIN,clau.de
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN-SUFFIX,sift.com
+DOMAIN-SUFFIX,arkoselabs.com
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,yoti.com
 IP-CIDR,160.79.104.0/23,no-resolve
 IP-CIDR,153.61.224.0/22,no-resolve
 IP-CIDR6,2607:6bc0::/48,no-resolve
