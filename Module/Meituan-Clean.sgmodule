@@ -26,5 +26,9 @@ DOMAIN, market-fin.meituan.com, REJECT
 # 钱包底部横幅，返回空
 ^https?:\/\/npay\.meituan\.com\/conch\/wallet\/bottom-banner data-type=text data="{\"code\":0,\"message\":\"成功\",\"data\":null}" status-code=200 header="Content-Type:application/json"
 
+[Script]
+# 我的页面净化脚本，删除 settings 字段
+美团我的页面 = type=http-response,pattern=^https?:\/\/market\.waimai\.meituan\.com\/member\/homepage\/query,script-path=https://cdn.jsdelivr.net/gh/imhuhe/Surge-Rules@main/Script/Meituan-Homepage.js,requires-body=true,timeout=10
+
 [MITM]
 hostname = %APPEND% *.meituan.com, *.meituan.net, *.dianping.com, *.dpfile.com
