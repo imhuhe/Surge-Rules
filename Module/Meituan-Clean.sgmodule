@@ -1,35 +1,24 @@
 #!name = 美团净化
-#!desc = 去埋点上报与广告位，保留交易入口
-#!category = 广告拦截
-#!openUrl = https://apps.apple.com/app/id423084029
+#!desc = 美团去广告、去营销，净化首页
+#!author = Muse
+#!icon = https://raw.githubusercontent.com/imhuhe/Surge-Rules/main/Icon/meituan.png
 
-[Map Local]
-^https?:\/\/[\w-]+\.d\.meituan\.net\/ data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
+[Rule]
+# 广告上报域名
+DOMAIN, market-fin.meituan.com, REJECT
 
-^https?:\/\/lx0?\.meituan\.(?:com|net)\/ data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
+[URL Rewrite]
+# 广告回调，返回空
+^https?:\/\/market-fin\.meituan\.com\/ad\/batchCallback data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
 
-^https?:\/\/cat(?:front|dot)\.dianping\.com\/ data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/mlog\.dianping\.com\/ data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
+# 联合会员营销，返回空
+^https?:\/\/market\.waimai\.meituan\.com\/member\/homepage\/marketing\/jointMember\/query data-type=text data="{\"code\":0,\"message\":\"成功\",\"data\":{\"marketingQueryLevel\":5,\"marketingResourceList\":[],\"ifMember\":true,\"memberLevel\":5,\"memberSubLevel\":2,\"memberLevelName\":\"黑金会员\"}}" status-code=200 header="Content-Type:application/json"
 
-^https:\/\/msp\.meituan\.com\/api\/affogato data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/d?report\.meituan\.(?:com|net)\/ data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
-^https:\/\/sessions\.bugsnag\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https:\/\/market-fin\.meituan\.com\/ad\/ data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
-^https:\/\/mgm\.meituan\.com\/marketing\/ data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
+# 特色活动营销，返回空
+^https?:\/\/market\.waimai\.meituan\.com\/member\/homepage\/marketing\/featuredActivity\/query data-type=text data="{\"code\":0,\"message\":\"成功\",\"data\":{\"marketingQueryLevel\":5,\"marketingResourceList\":[],\"ifMember\":true,\"memberLevel\":5,\"memberSubLevel\":2,\"memberLevelName\":\"黑金会员\"}}" status-code=200 header="Content-Type:application/json"
 
-^https:\/\/npay\.meituan\.com\/(?:conch\/wallet\/bottom-banner|api\/flow-distribute\/frequency\/report) data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
-
-^https:\/\/cem\.meituan\.com\/survey\/ data-type=text data="{\"code\":0,\"msg\":\"\",\"data\":null}" status-code=200 header="Content-Type:application/json"
-
-^https?:\/\/p\d\.meituan\.net\/adunion\/ data-type=base64 data="R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" status-code=200 header="Content-Type:image/gif"
-^https?:\/\/p\d\.meituan\.net\/recommendimage\/ data-type=base64 data="R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" status-code=200 header="Content-Type:image/gif"
-
-[Body Rewrite]
-http-response-jq ^https:\/\/apimobile\.meituan\.com\/group\/v4\/poi\/tuan\/list\/ '(.gathers[]?.items) |= map(select(.adInfo.type != "default"))'
-
-http-response-jq ^https:\/\/apimobile\.meituan\.com\/group\/v1\/recommend\/unity\/recommends '.data = []'
-
-http-response-jq ^https:\/\/mt-personalcenter\.meituan\.com\/secondPage\/tool '.data = []'
+# S级横幅营销，返回空
+^https?:\/\/market\.waimai\.meituan\.com\/member\/homepage\/marketing\/SLevelBanner\/query data-type=text data="{\"code\":0,\"message\":\"成功\",\"data\":{\"marketingQueryLevel\":5,\"marketingResourceList\":[],\"ifMember\":true,\"memberLevel\":5,\"memberSubLevel\":2,\"memberLevelName\":\"黑金会员\"}}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% lx0.meituan.com, lx.meituan.net, *.d.meituan.net, catfront.dianping.com, catdot.dianping.com, mlog.dianping.com, report.meituan.com, dreport.meituan.net, msp.meituan.com, market-fin.meituan.com, mgm.meituan.com, npay.meituan.com, cem.meituan.com, sessions.bugsnag.com, apimobile.meituan.com, mt-personalcenter.meituan.com, p0.meituan.net, p1.meituan.net, p2.meituan.net
+hostname = %APPEND% *.meituan.com, *.meituan.net, *.dianping.com, *.dpfile.com
