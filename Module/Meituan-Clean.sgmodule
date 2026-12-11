@@ -20,5 +20,11 @@ DOMAIN, market-fin.meituan.com, REJECT
 # S级横幅营销，返回空
 ^https?:\/\/market\.waimai\.meituan\.com\/member\/homepage\/marketing\/SLevelBanner\/query data-type=text data="{\"code\":0,\"message\":\"成功\",\"data\":{\"marketingQueryLevel\":5,\"marketingResourceList\":[],\"ifMember\":true,\"memberLevel\":5,\"memberSubLevel\":2,\"memberLevelName\":\"黑金会员\"}}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面工具，返回空
+^https?:\/\/mt-personalcenter\.meituan\.com\/secondPage\/tool data-type=text data="{\"code\":0,\"message\":\"成功\",\"data\":[]}" status-code=200 header="Content-Type:application/json"
+
+# 钱包底部横幅，返回空
+^https?:\/\/npay\.meituan\.com\/conch\/wallet\/bottom-banner data-type=text data="{\"code\":0,\"message\":\"成功\",\"data\":null}" status-code=200 header="Content-Type:application/json"
+
 [MITM]
 hostname = %APPEND% *.meituan.com, *.meituan.net, *.dianping.com, *.dpfile.com
