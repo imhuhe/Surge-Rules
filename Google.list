@@ -7,3 +7,6 @@ DOMAIN,www.googleapis.com
 DOMAIN,gemini.google
 DOMAIN,bard.google.com
 DOMAIN,www.google.com
+DOMAIN,android.apis.google.com
+DOMAIN,policies.google.com
+DOMAIN-KEYWORD,google
