@@ -236,3 +236,7 @@ DOMAIN,q.eu-central-1.amazonaws.com
 DOMAIN,q.us-east-1.amazonaws.com
 DOMAIN,trae-api-sg.mchost.guru
 DOMAIN,trae-api-us.mchost.guru
+DOMAIN,antigravity.google.com
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
