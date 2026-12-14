@@ -126,3 +126,6 @@ DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,appattest.apple.com
 DOMAIN-SUFFIX,apps-marketplace.apple.com
 DOMAIN-SUFFIX,smoot.apple.com
+
+# ---- 大陆 Apple 专用入口（2026-12-14 取自 SukkaW/Surge 的 apple_cn，其余 8 条已由 Special.list 覆盖）----
+DOMAIN-SUFFIX,cn.apple.com
