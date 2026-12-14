@@ -1086,3 +1086,9 @@ DOMAIN-SUFFIX,tindersparks.com
 DOMAIN-SUFFIX,greasyfork.org
 DOMAIN-SUFFIX,sleazyfork.org
 DOMAIN-SUFFIX,tampermonkey.net
+
+# GitHub 的补充（github 关键词已覆盖其余；这四条不含 github 字样）
+DOMAIN,default.exp-tas.com
+DOMAIN,ghcr.io
+DOMAIN-WILDCARD,*.ghcr.io
+DOMAIN-WILDCARD,*.vscode-webview.net

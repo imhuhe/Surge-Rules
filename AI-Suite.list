@@ -74,7 +74,6 @@ DOMAIN-SUFFIX,chorus.sh
 DOMAIN,gateway.ai.cloudflare.com
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,microsoftonline.com
-DOMAIN,api.github.com
 DOMAIN-SUFFIX,cursor.sh
 DOMAIN-SUFFIX,diabrowser.engineering
 DOMAIN-SUFFIX,dify.ai
