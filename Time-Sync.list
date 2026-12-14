@@ -41,6 +41,7 @@ DOMAIN,ut1-time.colorado.edu
 DOMAIN,utcnist.colorado.edu
 DOMAIN,utcnist2.colorado.edu
 DOMAIN,utcnist3.colorado.edu
+DOMAIN,ntp0.ntp-servers.net
 DOMAIN,ntp1.ntp-servers.net
 DOMAIN,ntp.time.nl
 DOMAIN,ntp1.time.nl
@@ -93,6 +94,7 @@ DOMAIN-SUFFIX,ntp-tk02.ocn.ad.jp
 DOMAIN-SUFFIX,ntp-os01.ocn.ad.jp
 DOMAIN-SUFFIX,ntp1.plala.or.jp
 DOMAIN-SUFFIX,ntp2.plala.or.jp
+DOMAIN-SUFFIX,ntp0.ring.gr.jp
 DOMAIN-SUFFIX,ntp.ring.gr.jp
 DOMAIN-SUFFIX,ntp1.ring.gr.jp
 DOMAIN-SUFFIX,ntp2.ring.gr.jp
