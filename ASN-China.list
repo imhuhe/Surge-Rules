@@ -4,7 +4,6 @@
 #!homepage=https://github.com/VirgilClyne/GetSomeFries/wiki/🌐-ASN
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
 # 许可证：GPL-3.0。本文件是上游原样副本（最后更新 2025-06-06），改动需同样以 GPL-3.0 发布。
-# 与 base.conf 末尾的 GEOIP,CN 功能重叠：前者按 ASN 判、后者按库判，两条都在等于国内 IP 判两遍。
 
 IP-ASN,4134 // 中国电信骨干网
 IP-ASN,4538 // 中国教育科研网络中心
