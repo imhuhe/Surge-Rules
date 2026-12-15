@@ -239,3 +239,7 @@ DOMAIN,antigravity.google.com
 DOMAIN-SUFFIX,antigravity.google
 DOMAIN,cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,policies.google.com
+DOMAIN,oauthaccountmanager.googleapis.com
+DOMAIN,accountcapabilities-pa.googleapis.com
+DOMAIN,securitydomain-pa.googleapis.com
