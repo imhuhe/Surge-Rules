@@ -22,6 +22,8 @@ DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercomcdn.com
 DOMAIN,statsigapi.net
 DOMAIN-SUFFIX,datadoghq.com
+DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN-SUFFIX,browser-intake-datadoghq.com
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,servd-anthropic-website.b-cdn.net
