@@ -41,6 +41,7 @@ IP-CIDR,119.29.29.98/32,no-resolve
 IP-CIDR,119.29.29.99/32,no-resolve
 
 DOMAIN,httpdns.volcengineapi.com
+DOMAIN,dig.bdurl.net
 
 DOMAIN,dns.weibo.cn
 IP-CIDR,39.97.128.148/32,no-resolve
