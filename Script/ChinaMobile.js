@@ -1174,6 +1174,7 @@ function __parseSurgeArgs() {
       responseBody = responseBody.slice(0, declaredLength);
     }
 
+    console.log("CMCC path " + url.split("?")[0] + " pen=" + xPen + " len=" + responseBody.length);
     var payload = decryptJson(responseBody, AES_KEY, AES_IV);
     var changed = false;
 
@@ -1193,6 +1194,7 @@ function __parseSurgeArgs() {
       changed = filterServicePages(payload);
     }
 
+    console.log("CMCC changed=" + changed);
     if (!changed) {
       $done({});
       return;
@@ -1200,6 +1202,7 @@ function __parseSurgeArgs() {
 
     $done(signedResult(encryptJson(payload, AES_KEY, AES_IV)));
   } catch (error) {
+    console.log("CMCC ERR " + (error && error.stack ? error.stack : error));
     $done({});
   }
 })();
