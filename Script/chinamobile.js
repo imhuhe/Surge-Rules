@@ -1208,6 +1208,13 @@ function __parseSurgeArgs() {
       return;
     }
 
+    var declaredLength = parseInt(getHeader($response.headers, "content-length"), 10);
+    if (declaredLength > 0 && declaredLength < responseBody.length) {
+      responseBody = responseBody.slice(0, declaredLength);
+    }
+
+    var payload = decryptJson(responseBody, AES_KEY, AES_IV);
+
     if (/\/DH\/toast\/august\/getToast(?:\?|$)/.test(url)) {
       var toastBody = payload && payload.rspBody;
       var toastChanged = false;
@@ -1280,12 +1287,6 @@ function __parseSurgeArgs() {
       return;
     }
 
-    var declaredLength = parseInt(getHeader($response.headers, "content-length"), 10);
-    if (declaredLength > 0 && declaredLength < responseBody.length) {
-      responseBody = responseBody.slice(0, declaredLength);
-    }
-
-    var payload = decryptJson(responseBody, AES_KEY, AES_IV);
     var changed = false;
 
     if (/\/DN\/titleBar\/getMetaverse(?:\?|$)/.test(url)) {
