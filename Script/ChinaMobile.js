@@ -202,6 +202,18 @@ function __parseSurgeArgs() {
 (function () {
   "use strict";
 
+  try {
+    $notification.post("CMCC pre", String(getHeader($response.headers, "x-pen")), JSON.stringify({
+      st: $response.status,
+      bodyType: typeof $response.body,
+      bodyLen: typeof $response.body === "string" ? $response.body.length : -1,
+      hArray: Array.isArray($response.headers),
+      reqHArray: Array.isArray($request.headers),
+      nonce: getHeader($request.headers, "x-nonce"),
+      url: String($request.url).split("?")[0].slice(-40)
+    }));
+  } catch (e) {}
+
   if (
     typeof $response !== "object" ||
     Number($response.status) !== 200 ||
@@ -1232,6 +1244,7 @@ function __parseSurgeArgs() {
     $done(signedResult(encryptJson(payload, AES_KEY, AES_IV)));
   } catch (error) {
     console.log("CMCC ERR " + (error && error.stack ? error.stack : error));
+    try { $notification.post("CMCC err", "catch", String(error)); } catch (e) {}
     $done({});
   }
 })();
