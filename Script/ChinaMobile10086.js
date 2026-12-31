@@ -296,9 +296,12 @@ function __parseSurgeArgs() {
     ? ""
     : String(getHeader($response.headers, "x-pen"));
 
+  var isSearchSdk = /\/ngpsie\/psieapi\/psiesearchsdkserver\/search\/homePage\/(?:searchIndex|hotSearch|mobilePreferenceInfo)(?:\?|$)/.test(url);
   if (
-    (!isRechargeRequest && isH5Request && xPen !== "1") ||
-    (!isRechargeRequest && !isH5Request && xPen !== "14")
+    !isSearchSdk && (
+      (!isRechargeRequest && isH5Request && xPen !== "1") ||
+      (!isRechargeRequest && !isH5Request && xPen !== "14")
+    )
   ) {
     $done({});
     return;
@@ -556,95 +559,41 @@ function __parseSurgeArgs() {
     var body = payload && payload.rspBody;
     if (!body || !Array.isArray(body.areaList)) return false;
     var changed = false;
-
-    var removedAreas = {
-      "20250923002": true,
-      "20260529002": true,
-      "20260508002": true,
-      "20241010002": true,
-      "20250609002": true,
-      "20250929002": true,
-      "20241115002": true,
-      "20241213006": true,
-      "20241115004": true,
-      "20241119002": true
+    var keepAreas = { "20250829006": true, "20250829008": true };
+    var keepCoreQuery = {
+      "流量剩余查询三端": true,
+      "余额查询三端（老余额）": true,
+      "通话剩余查询三端": true,
+      "其他流量双端RN链接": true,
+      "充话费": true,
+      "三端办套餐": true
+    };
+    var keepTools = {
+      "服务大厅": true,
+      "查账单": true,
+      "专属客服": true,
+      "我的卡券": true
     };
     var before = body.areaList.length;
     body.areaList = body.areaList.filter(function (area) {
-      return (
-        !removedAreas[String(area && area.areaId)] &&
-        !isWaterfallArea(area)
-      );
+      return keepAreas[String(area && area.areaId)];
     });
-    changed = body.areaList.length !== before;
-    var pageNo = Number(body.lastPageNo);
-
-    if (
-      (pageNo === 1 || (body.areaList.length === 0 && pageNo > 1)) &&
-      body.lastPage !== true
-    ) {
-      body.lastPage = true;
-      changed = true;
-    }
-
+    if (body.areaList.length !== before) changed = true;
     body.areaList.forEach(function (area) {
       var areaId = String(area && area.areaId);
-      if (!Array.isArray(area.moduleList)) return;
-
-      if (areaId === "20250829002") {
-        var moduleCount = area.moduleList.length;
-        area.moduleList = area.moduleList.filter(function (module) {
-          return String(module && module.moduleId) !== "XBYYW01";
+      var allow = areaId === "20250829006" ? keepCoreQuery : areaId === "20250829008" ? keepTools : null;
+      if (!allow || !Array.isArray(area.moduleList)) return;
+      area.moduleList.forEach(function (module) {
+        if (!Array.isArray(module.adverList)) return;
+        var adBefore = module.adverList.length;
+        module.adverList = module.adverList.filter(function (ad) {
+          var name = String((ad && (ad.activityName || ad.vSubject1 || ad.vSubject7 || ad.vSubject)) || "");
+          return !!allow[name];
         });
-        if (area.moduleList.length !== moduleCount) changed = true;
-
-        var topSwitchByTabId = {
-          "1": "HideTopFamily",
-          "2": "HideTopAge",
-          "3": "HideTopPhone",
-          "4": "HideTopNearby",
-          "5": "HideTopAI",
-          "6": "HideTopEnterprise"
-        };
-        area.moduleList.forEach(function (module) {
-          if (String(module && module.moduleId) !== "XBTB01" || !Array.isArray(module.codeTableList)) return;
-          var tabCount = module.codeTableList.length;
-          module.codeTableList = module.codeTableList.filter(function (tab) {
-            var switchName = topSwitchByTabId[String(tab && tab.tabId)];
-            return !switchName || !enabled(switchName);
-          });
-          if (module.codeTableList.length !== tabCount) changed = true;
-        });
-      }
-
-      if (areaId === "20250829004") {
-        area.moduleList.forEach(function (module) {
-          if (String(module && module.moduleId) !== "XBAN01" || !Array.isArray(module.adverList)) return;
-          var adCount = module.adverList.length;
-          module.adverList = module.adverList.filter(function (adver) {
-            return JSON.stringify(adver).indexOf("签到") < 0;
-          });
-          if (module.adverList.length !== adCount) changed = true;
-        });
-      }
-
-      if (areaId === "20250829008") {
-        area.moduleList.forEach(function (module) {
-          if (String(module && module.moduleId) !== "XBZB01" || !Array.isArray(module.adverList)) return;
-          module.adverList.forEach(function (adver) {
-            if (
-              String(adver && adver.cornerIsShow) !== "1" &&
-              String(adver && adver.vCornerMarkShow) !== "1" &&
-              !String(adver && adver.vCornerMark || "")
-            ) return;
-            adver.cornerIsShow = "0";
-            adver.vCornerMarkShow = "0";
-            adver.vCornerMark = "";
-            changed = true;
-          });
-        });
-      }
+        if (module.adverList.length !== adBefore) changed = true;
+      });
     });
+    if (body.lastPage !== true) { body.lastPage = true; changed = true; }
     return changed;
   }
 
@@ -658,38 +607,86 @@ function __parseSurgeArgs() {
     return false;
   }
 
-  function cleanBottomNavigation(config) {
-    if (!config || !Array.isArray(config.navigationList)) return false;
+  var CM_BLANK_IMG = "https://res.app.coc.10086.cn/zmfs/blank.png";
+  var CM_BLANK_URL = "https://res.app.coc.10086.cn/zmfs/blank.html";
+
+  function cmClearBubble(n) {
     var changed = false;
-    var kept = [];
-    var bubbleTextKeys = ["bubble", "bubbleText1", "bubbleText2", "bubbleText3", "bubbleText4", "bubbleText5"];
-    config.navigationList.forEach(function (tab) {
-      var id = String(tab && tab.navigationId);
-      var iconType = String(tab && tab.iconType);
-      var isMine = id === "ZF10001" || iconType === "5";
-      if (!isMine) {
-        changed = true;
-        return;
-      }
-      if (String(tab.lingxiFlag || "0") !== "0") {
-        tab.lingxiFlag = "0";
+    var keys = ["bubble", "bubbleShow", "bubbleText1", "bubbleText2", "bubbleText3", "bubbleText4", "bubbleText5"];
+    for (var i = 0; i < keys.length; i += 1) {
+      var k = keys[i];
+      var want = (k === "bubble" || k === "bubbleShow") ? "0" : "";
+      if (Object.prototype.hasOwnProperty.call(n, k) && String(n[k]) !== want) {
+        n[k] = want;
         changed = true;
       }
-      if (String(tab.bubbleShow || "0") !== "0") {
-        tab.bubbleShow = "0";
+    }
+    return changed;
+  }
+
+  function cleanNavList(list) {
+    if (!Array.isArray(list)) return false;
+    var changed = false;
+    for (var i = list.length - 1; i >= 0; i -= 1) {
+      var n = list[i];
+      if (!n || typeof n !== "object") continue;
+      var ic = String(n.iconType || "");
+      if (ic === "6" || ic === "7") {
+        list.splice(i, 1);
         changed = true;
+        continue;
       }
-      for (var i = 0; i < bubbleTextKeys.length; i += 1) {
-        var key = bubbleTextKeys[i];
-        if (Object.prototype.hasOwnProperty.call(tab, key) && tab[key] !== "" && tab[key] !== null) {
-          tab[key] = "";
-          changed = true;
-        }
+      if (ic === "3") {
+        if (String(n.lingxiFlag || "") !== "0" || n.lingxiPicture || n.lingxiPictureGlobal) changed = true;
+        n.lingxiFlag = "0";
+        n.lingxiPicture = "";
+        n.lingxiPictureGlobal = "";
+        if (cmClearBubble(n)) changed = true;
+      } else if (ic === "2" || ic === "4") {
+        if (n.navigationName !== "" || n.navigationTitle !== "" || n.imgSelected !== CM_BLANK_IMG || n.navigationUrl !== CM_BLANK_URL) changed = true;
+        n.navigationName = "";
+        n.navigationTitle = "";
+        n.imgSelected = CM_BLANK_IMG;
+        n.imgUnSelected = CM_BLANK_IMG;
+        n.filePath = "";
+        n.mobileFileUrl = "";
+        n.uploadType = "";
+        n.navigationType = "1";
+        n.nativeFunc = "";
+        n.sdkType = "";
+        n.navigationUrl = CM_BLANK_URL;
+        n.isSso = 0;
+        n.ssoUrlAddr = "";
+        n.loginType = 0;
+        n.lingxiFlag = "0";
+        n.lingxiPicture = "";
+        n.lingxiPictureGlobal = "";
+        if (cmClearBubble(n)) changed = true;
+      } else {
+        if (cmClearBubble(n)) changed = true;
       }
-      kept.push(tab);
-    });
-    if (kept.length !== config.navigationList.length) changed = true;
-    config.navigationList = kept;
+    }
+    return changed;
+  }
+
+  function refineNavContainer(node) {
+    if (!node || typeof node !== "object") return false;
+    var changed = false;
+    if (Array.isArray(node)) {
+      for (var i = 0; i < node.length; i += 1) {
+        if (refineNavContainer(node[i])) changed = true;
+      }
+      return changed;
+    }
+    if (Array.isArray(node.navigationList)) {
+      if (cleanNavList(node.navigationList)) changed = true;
+    }
+    for (var key in node) {
+      if (!Object.prototype.hasOwnProperty.call(node, key) || key === "navigationList") continue;
+      if (node[key] && typeof node[key] === "object") {
+        if (refineNavContainer(node[key])) changed = true;
+      }
+    }
     return changed;
   }
 
@@ -701,20 +698,14 @@ function __parseSurgeArgs() {
     var topTabs = body.labelList && body.labelList.topTabList;
     if (Array.isArray(topTabs)) {
       var topCount = topTabs.length;
-      body.labelList.topTabList = topTabs.filter(function (tab) {
-        return !shouldHideTopTab(tab);
-      });
+      if (topTabs.length > 1) {
+        body.labelList.topTabList = topTabs.slice(0, 1);
+      }
       if (body.labelList.topTabList.length !== topCount) changed = true;
     }
 
     if (enabled("BottomClean")) {
-      if (cleanBottomNavigation(body.bnavigationService)) changed = true;
-      if (cleanBottomNavigation(body)) changed = true;
-      if (Array.isArray(body.configProvinceList)) {
-        body.configProvinceList.forEach(function (config) {
-          if (cleanBottomNavigation(config)) changed = true;
-        });
-      }
+      if (refineNavContainer(body)) changed = true;
       if (Array.isArray(body.classificationList)) {
         body.classificationList.forEach(function (item) {
           if (item && Array.isArray(item.bannerList) && item.bannerList.length > 0) {
@@ -725,6 +716,19 @@ function __parseSurgeArgs() {
       }
     }
 
+    return changed;
+  }
+
+  function filterMetaverse(payload) {
+    var body = payload && payload.rspBody;
+    if (!body || !Array.isArray(body.areaList)) return false;
+    var changed = false;
+    body.areaList.forEach(function (area) {
+      if (area && String(area.isShow) !== "0") {
+        area.isShow = "0";
+        changed = true;
+      }
+    });
     return changed;
   }
 
@@ -739,25 +743,19 @@ function __parseSurgeArgs() {
     var body = payload && payload.rspBody;
     if (!body) return false;
     var changed = false;
-    var removedAreas = {
-      "20230831004": true,
-      "20251230002": true,
-      "20240624002": true,
-      "20230928004": true,
-      "20230721040": true,
-      "20240528002": true
-    };
+    var keepAreas = { "20260104008": true };
+    var keepCubes = { "20260104006": true };
     if (Array.isArray(body.areaList)) {
       var before = body.areaList.length;
       body.areaList = body.areaList.filter(function (area) {
-        return !removedAreas[String(area && area.areaId)];
+        return !!keepAreas[String(area && area.areaId)];
       });
       if (body.areaList.length !== before) changed = true;
     }
     if (Array.isArray(body.cubeList)) {
       var cubeBefore = body.cubeList.length;
       body.cubeList = body.cubeList.filter(function (cube) {
-        return !removedAreas[String(cube && cube.areaId)];
+        return !!keepCubes[String(cube && cube.areaId)];
       });
       if (body.cubeList.length !== cubeBefore) changed = true;
     }
@@ -981,6 +979,18 @@ function __parseSurgeArgs() {
       changed = true;
     }
 
+    if (Object.prototype.hasOwnProperty.call(body, "msgOpenFlag") && String(body.msgOpenFlag) !== "0") {
+      body.msgOpenFlag = "0";
+      changed = true;
+    }
+
+    ["isSearchShow", "isT3SearchShow", "isT4SearchShow", "isOnlineServiceShow"].forEach(function (key) {
+      if (Object.prototype.hasOwnProperty.call(body, key) && String(body[key]) !== "0") {
+        body[key] = "0";
+        changed = true;
+      }
+    });
+
     if (Object.prototype.hasOwnProperty.call(body, "startImgInfo")) {
       delete body.startImgInfo;
       changed = true;
@@ -1106,6 +1116,27 @@ function __parseSurgeArgs() {
   }
 
   try {
+    if (isSearchSdk) {
+      var searchEnv = JSON.parse(responseBody);
+      if (!searchEnv || typeof searchEnv.data !== "string") { $done({}); return; }
+      var searchPlain;
+      try {
+        searchPlain = JSON.parse(utf8Decode(aesCbcDecrypt(base64Decode(searchEnv.data), utf8Encode(H5_AES_KEY), utf8Encode(H5_AES_IV))));
+      } catch (e) { $done({}); return; }
+      var searchChanged = false;
+      if (Array.isArray(searchPlain)) {
+        if (searchPlain.length > 0) { searchPlain = []; searchChanged = true; }
+      } else if (searchPlain && typeof searchPlain === "object") {
+        ["searchDiscoveryData", "hotSearchData", "guessLike1Data", "guessLike2Data", "searchBoxData"].forEach(function (k) {
+          if (Array.isArray(searchPlain[k]) && searchPlain[k].length > 0) { searchPlain[k] = []; searchChanged = true; }
+        });
+      }
+      if (!searchChanged) { $done({}); return; }
+      searchEnv.data = base64Encode(aesCbcEncrypt(utf8Encode(JSON.stringify(searchPlain)), utf8Encode(H5_AES_KEY), utf8Encode(H5_AES_IV)));
+      $done({ body: JSON.stringify(searchEnv) });
+      return;
+    }
+
     if (isRechargeRequest) {
       var rechargeEnvelope = JSON.parse(responseBody);
       var rechargeOutParam =
@@ -1179,8 +1210,16 @@ function __parseSurgeArgs() {
 
     if (/\/DH\/toast\/august\/getToast(?:\?|$)/.test(url)) {
       var toastBody = payload && payload.rspBody;
+      var toastChanged = false;
       if (toastBody && Array.isArray(toastBody.activity) && toastBody.activity.length > 0) {
         toastBody.activity = [];
+        toastChanged = true;
+      }
+      if (toastBody && Array.isArray(toastBody.service) && toastBody.service.length > 0) {
+        toastBody.service = [];
+        toastChanged = true;
+      }
+      if (toastChanged) {
         $done(signedResult(encryptJson(payload, AES_KEY, AES_IV)));
         return;
       }
@@ -1190,8 +1229,50 @@ function __parseSurgeArgs() {
 
     if (/\/DN\/homepagePopup\/getSortInfo(?:\?|$)/.test(url)) {
       var popBody = payload && payload.rspBody;
+      var popChanged = false;
+      if (popBody && Array.isArray(popBody.popupSort) && popBody.popupSort.length > 0) {
+        popBody.popupSort = [];
+        popChanged = true;
+      }
       if (popBody && Array.isArray(popBody.sortList) && popBody.sortList.length > 0) {
         popBody.sortList = [];
+        popChanged = true;
+      }
+      if (popChanged) {
+        $done(signedResult(encryptJson(payload, AES_KEY, AES_IV)));
+        return;
+      }
+      $done({});
+      return;
+    }
+
+    if (/\/DH\/message_query\/index\/getLatestPushMsg(?:\?|$)/.test(url)) {
+      var pm = payload && payload.rspBody;
+      if (pm && Array.isArray(pm.msgList) && pm.msgList.length > 0) {
+        pm.msgList = [];
+        $done(signedResult(encryptJson(payload, AES_KEY, AES_IV)));
+        return;
+      }
+      $done({});
+      return;
+    }
+
+    if (/\/DH\/msg\/ph\/unReadTotal(?:\?|$)/.test(url)) {
+      var pu = payload && payload.rspBody;
+      if (pu && (Number(pu.msgunread) !== 0 || Number(pu.actunread) !== 0)) {
+        pu.msgunread = 0;
+        pu.actunread = 0;
+        $done(signedResult(encryptJson(payload, AES_KEY, AES_IV)));
+        return;
+      }
+      $done({});
+      return;
+    }
+
+    if (/\/DN\/searchWord\/getSearchWordInfo(?:\?|$)/.test(url)) {
+      var ps = payload && payload.rspBody;
+      if (ps && Array.isArray(ps.searchWordList) && ps.searchWordList.length > 0) {
+        ps.searchWordList = [];
         $done(signedResult(encryptJson(payload, AES_KEY, AES_IV)));
         return;
       }
@@ -1207,7 +1288,9 @@ function __parseSurgeArgs() {
     var payload = decryptJson(responseBody, AES_KEY, AES_IV);
     var changed = false;
 
-    if (/\/DN\/init\/startInit(?:\?|$)/.test(url)) {
+    if (/\/DN\/titleBar\/getMetaverse(?:\?|$)/.test(url)) {
+      changed = filterMetaverse(payload);
+    } else if (/\/DN\/init\/startInit(?:\?|$)/.test(url)) {
       changed = filterStartInit(payload);
     } else if (/\/DN\/homePage\/getTopAreaList(?:\?|$)/.test(url)) {
       changed = filterHomePage(payload);

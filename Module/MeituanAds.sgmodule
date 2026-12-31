@@ -3,7 +3,7 @@
 #!author=MeChenCC / fmz200 / ForestofTime Surge 原生整理
 #!category=AdBlock
 #!homepage=https://github.com/ForestofTime/Surge
-#!raw-url=https://raw.githubusercontent.com/imhuhe/Surge-Rules/main/modules/MeituanAds.sgmodule
+#!raw-url=https://raw.githubusercontent.com/imhuhe/Surge-Rules/main/Module/MeituanAds.sgmodule
 
 [Rule]
 # 仅拒绝广告与上报专用域名。共享业务域名 d.meituan.net 保持直通。
@@ -28,7 +28,7 @@ DOMAIN-SUFFIX,dreport.meituan.net,REJECT
 
 [Script]
 # 最新 HAR 仅确认这两个营销推送开关，其他 Horn 业务配置原样保留。
-美团-营销推送 = type=http-response,pattern=^https:\/\/h\.meituan\.com\/horn_ios\/mergeRequest(?:\?.*)?$,script-path=https://raw.githubusercontent.com/imhuhe/Surge-Rules/main/js/MeituanAds.js?v=1,requires-body=true,max-size=1048576,timeout=10,engine=jsc
+美团-营销推送 = type=http-response,pattern=^https:\/\/h\.meituan\.com\/horn_ios\/mergeRequest(?:\?.*)?$,script-path=https://raw.githubusercontent.com/imhuhe/Surge-Rules/main/Script/MeituanAds.js?v=1,requires-body=true,max-size=1048576,timeout=10,engine=jsc
 
 [MITM]
 hostname = %APPEND% wmapi.meituan.com, apimobile.meituan.com, s3plus.meituan.net, flowplus.meituan.net, img.meituan.net, h.meituan.com
