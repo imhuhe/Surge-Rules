@@ -447,10 +447,36 @@ function __parseSurgeArgs() {
   function getHeader(headers, wanted) {
     if (!headers) return undefined;
     wanted = wanted.toLowerCase();
+    if (Array.isArray(headers)) {
+      for (var i = 0; i < headers.length; i += 1) {
+        var item = headers[i];
+        if (!item) continue;
+        var field = item.field || item.name || item.key;
+        if (field && String(field).toLowerCase() === wanted) return item.value;
+      }
+      return undefined;
+    }
     for (var name in headers) {
       if (Object.prototype.hasOwnProperty.call(headers, name) && name.toLowerCase() === wanted) return headers[name];
     }
     return undefined;
+  }
+
+  function copyHeaders(headers) {
+    var out = {};
+    if (Array.isArray(headers)) {
+      for (var i = 0; i < headers.length; i += 1) {
+        var item = headers[i];
+        if (!item) continue;
+        var field = item.field || item.name || item.key;
+        if (field) out[field] = item.value;
+      }
+    } else if (headers && typeof headers === "object") {
+      for (var name in headers) {
+        if (Object.prototype.hasOwnProperty.call(headers, name)) out[name] = headers[name];
+      }
+    }
+    return out;
   }
 
   function setHeader(headers, wanted, value) {
@@ -499,13 +525,7 @@ function __parseSurgeArgs() {
       throw new Error("nonce");
     }
 
-    var headers = {};
-    var originalHeaders = $response.headers || {};
-    for (var name in originalHeaders) {
-      if (Object.prototype.hasOwnProperty.call(originalHeaders, name)) {
-        headers[name] = originalHeaders[name];
-      }
-    }
+    var headers = copyHeaders($response.headers);
     setHeader(headers, "r-token", md5(String(nonce) + "+" + body));
     deleteHeader(headers, "content-length");
     return { body: body, headers: headers };
@@ -688,9 +708,18 @@ function __parseSurgeArgs() {
 
     if (enabled("BottomClean")) {
       if (cleanBottomNavigation(body.bnavigationService)) changed = true;
+      if (cleanBottomNavigation(body)) changed = true;
       if (Array.isArray(body.configProvinceList)) {
         body.configProvinceList.forEach(function (config) {
           if (cleanBottomNavigation(config)) changed = true;
+        });
+      }
+      if (Array.isArray(body.classificationList)) {
+        body.classificationList.forEach(function (item) {
+          if (item && Array.isArray(item.bannerList) && item.bannerList.length > 0) {
+            item.bannerList = [];
+            changed = true;
+          }
         });
       }
     }
