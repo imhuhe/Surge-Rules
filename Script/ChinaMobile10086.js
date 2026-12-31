@@ -2,6 +2,7 @@
 // 基于 muktsoen/SurgeRules ChinaMobile.js（原 ccyykk666 Loon 插件）裁剪：
 // 启动广告清除；底部导航只保留「我的」；我的页去掉休闲娱乐、我的彩铃、云盘、
 // 生活服务、特色业务；清活动弹窗与聚合弹窗。AES-CBC 加解密 + r-token 重签保留。
+// 适配 Surge webview：响应头兼容数组，TextDecoder 输入转 Uint8Array。
 function __cm_gfMul(a, b) {
   var p = 0;
   for (var i = 0; i < 8; i++) {
@@ -201,18 +202,6 @@ function __parseSurgeArgs() {
 
 (function () {
   "use strict";
-
-  try {
-    $notification.post("CMCC pre", String(getHeader($response.headers, "x-pen")), JSON.stringify({
-      st: $response.status,
-      bodyType: typeof $response.body,
-      bodyLen: typeof $response.body === "string" ? $response.body.length : -1,
-      hArray: Array.isArray($response.headers),
-      reqHArray: Array.isArray($request.headers),
-      nonce: getHeader($request.headers, "x-nonce"),
-      url: String($request.url).split("?")[0].slice(-40)
-    }));
-  } catch (e) {}
 
   if (
     typeof $response !== "object" ||
@@ -1215,7 +1204,6 @@ function __parseSurgeArgs() {
       responseBody = responseBody.slice(0, declaredLength);
     }
 
-    console.log("CMCC path " + url.split("?")[0] + " pen=" + xPen + " len=" + responseBody.length);
     var payload = decryptJson(responseBody, AES_KEY, AES_IV);
     var changed = false;
 
@@ -1235,7 +1223,6 @@ function __parseSurgeArgs() {
       changed = filterServicePages(payload);
     }
 
-    console.log("CMCC changed=" + changed);
     if (!changed) {
       $done({});
       return;
@@ -1243,8 +1230,6 @@ function __parseSurgeArgs() {
 
     $done(signedResult(encryptJson(payload, AES_KEY, AES_IV)));
   } catch (error) {
-    console.log("CMCC ERR " + (error && error.stack ? error.stack : error));
-    try { $notification.post("CMCC err", "catch", String(error)); } catch (e) {}
     $done({});
   }
 })();
